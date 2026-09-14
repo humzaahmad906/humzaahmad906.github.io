@@ -1,6 +1,9 @@
 title: Humza Ahmad
 tagline: Machine Learning Engineer
-description: ML engineer who ships. I build production ML systems end-to-end across cloud, on-prem, and edge — training, quantization, deployment, SDK packaging.
+description: >-
+  Humza Ahmad — Senior Machine Learning Engineer at PackageX. On-premise document
+  AI: line scan capture, OCR, layout-aware extraction, and compact vision-language
+  models quantized to run on device.
 url: "https://humzaahmad906.github.io"
 baseurl: ""
 author: Humza Ahmad
@@ -12,10 +15,19 @@ markdown: kramdown
 highlighter: rouge
 permalink: /blogs/:year/:month/:day/:title/
 
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
 exclude:
   - readme.txt
+  - colors.txt
   - contactengine.php
   - contactthanks.php
+  - contactthanks.html
+  - demo.html
+  - uses.html
+  - drawing.svg
   - Gemfile
   - Gemfile.lock
   - vendor
@@ -27,3 +39,4 @@ defaults:
       type: posts
     values:
       layout: post
+      author: Humza Ahmad

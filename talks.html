@@ -1,23 +1,43 @@
 ---
 layout: default
-title: Talks
+title: Speaking
 permalink: /talks/
-description: "Talks and appearances by Humza Ahmad."
+description: "Talks, workshops and podcast appearances — and what Humza Ahmad is happy to speak about."
 ---
 
 <header class="page-head reveal">
   <div class="container">
-    <div class="eyebrow">Talks</div>
-    <h1>On stage &amp; on air.</h1>
-    <p class="lede">Conference talks, workshops, and podcast appearances. More to come.</p>
+    <div class="eyebrow">Speaking</div>
+    <h1>Happy to talk shop.</h1>
+    <p class="lede">No conference talks yet. If you're putting something together, these are the things I can speak about from experience rather than from reading.</p>
   </div>
 </header>
 
-<section class="section-spacing" style="padding-top: 1rem;">
+<section class="section-spacing" style="padding-top: 2.5rem;">
   <div class="container">
-    <div class="cta-box reveal">
-      <p>I'm happy to talk about edge ML, document AI, and shipping LLMs to production.</p>
-      <a href="mailto:humzaahmad9066@gmail.com" class="btn btn-arrow">Invite me to speak</a>
+    <ul class="entry-list reveal">
+      <li>
+        <h3>Shipping models into air-gapped sites</h3>
+        <p>What changes when there's no remote access and no hotfix: evaluation gates, golden sets, per-field regression, and monitoring you can debug from with no network.</p>
+      </li>
+      <li>
+        <h3>Small models, real constraints</h3>
+        <p>Why a 2B fine-tuned VLM beats a frontier model on the warehouse floor, and how SFT, DPO and quantization-aware training get it down to 4-bit on a handheld.</p>
+      </li>
+      <li>
+        <h3>Synthetic data that actually transfers</h3>
+        <p>Realism is a vanity metric. Coverage of the specific ways your documents break is the thing that moves accuracy.</p>
+      </li>
+      <li>
+        <h3>Debugging systems that fail quietly</h3>
+        <p>Agents return 200 OK and the answer is still wrong. Finding the decisive error step when there's no stack trace to read.</p>
+      </li>
+    </ul>
+
+    <div class="cta-box reveal" style="margin-top: 2.5rem;">
+      <h2>Organising something?</h2>
+      <p>Meetups, podcasts, internal engineering sessions &mdash; all fair game.</p>
+      <a href="mailto:{{ site.email }}" class="btn btn-arrow">Invite me to speak</a>
     </div>
   </div>
 </section>

@@ -2,33 +2,56 @@
 layout: default
 title: About
 permalink: /about/
-description: "About Humza Ahmad — Machine Learning Engineer at PackageX."
+description: "About Humza Ahmad — Senior Machine Learning Engineer at PackageX, working on on-premise document AI."
 ---
 
 <header class="page-head reveal">
   <div class="container">
     <div class="eyebrow">About</div>
     <h1>Hi, I'm Humza.</h1>
-    <p class="lede">Senior Machine Learning Engineer at PackageX. I ship production ML systems &mdash; across cloud, on-prem, and edge.</p>
+    <p class="lede">Senior ML engineer at PackageX. On-premise document AI, and the forward deployed work that comes with it.</p>
   </div>
 </header>
 
-<section class="section-spacing" style="padding-top: 1rem;">
+<section class="section-spacing" style="padding-top: 2.5rem;">
   <div class="container">
 
     <div class="about-header reveal">
       <img src="{{ '/images/humza.jpeg' | relative_url }}" alt="Humza Ahmad">
       <div>
-        <p style="font-size: 1.1rem;">I'm an ML engineer focused on shipping. Five years in, I've built production systems end-to-end &mdash; from data collection and training through quantization, deployment, and SDK packaging &mdash; across cloud, on-prem, and edge.</p>
-
-        <p>I'm currently Senior Machine Learning Engineer at <strong>PackageX</strong> in Islamabad, where I lead an on-premise real-time document processing pipeline for conveyor-belt logistics. The work spans line-scan camera tracking, a custom OCR engine, LayoutLMv3 entity extraction, and a compact VLM track (Qwen3.5-VL fine-tuned with SFT &rarr; DPO &rarr; QAT) deployed 4-bit quantized on iOS via MLX Swift. We hit 94% F1 on in-house data &mdash; vs 65% for GPT-4o off the shelf.</p>
-
-        <p>Before PackageX I worked at <strong>Cipher Savvy</strong> and <strong>RevolveAI</strong> on NLP and LLM systems: tweet generation, web-scale document search with Pinecone, multi-camera person identification, BERT/Roberta classifiers on AWS, and U-Net medical imaging. I hold a <strong>BS in Electrical Engineering from NUST</strong>.</p>
+        <p style="font-size: 1.08rem;">I build machine learning systems that ship into environments I can't reach.</p>
+        <p>At PackageX I built and own the <strong>OnPrem Vision SDK</strong>, our on-premise document understanding platform: line scan capture, per-platform OCR, layout-aware extraction, and compact VLMs quantized to run on the handheld in a receiving bay. Customer sites are air-gapped, so there's no remote access and no hotfix. Whatever leaves has to be right, and has to explain itself when it isn't.</p>
       </div>
     </div>
 
-    <div class="section-heading reveal">
-      <div><span class="label">/ skills</span><h2>What I work with</h2></div>
+    <div class="reveal">
+      <p>Document understanding is vision and language in one pipeline. Before this I worked on both separately &mdash; production retrieval-augmented systems, LLM summarisation through distillation and fine-tuning, multi-camera person re-identification. Six years, roughly one architecture generation per year.</p>
+
+      <p>Two numbers I'd stake the work on: <strong>94% F1</strong> on entity extraction against 65% for the frontier general-purpose model we benchmarked at the time, and a stalled deployment taken from <strong>63% to roughly 89%</strong> extraction accuracy with no new model &mdash; association rules across co-occurring fields, spatial anchoring to page geometry, and a rewritten quantity workflow.</p>
+
+      <p>Outside the day job I build <a href="https://github.com/humzaahmad906/applied-ml-academy">Applied ML Academy</a>, a structured ML and LLM curriculum, and I write about agentic debugging, synthetic data for VLMs, and quantization.</p>
+    </div>
+
+    <div class="section-heading reveal" style="margin-top: 3.5rem;">
+      <h2>How I work</h2>
+    </div>
+    <div class="card-grid reveal">
+      <div class="card">
+        <h3>The compute budget picks the architecture</h3>
+        <p>Not the other way round. Fitting person re-identification into a 4&nbsp;GB Jetson taught me that, and a 0.8B VLM running 4-bit on a handheld keeps proving it. A model that can't run where the work happens isn't a solution.</p>
+      </div>
+      <div class="card">
+        <h3>Failures go back into the golden sets</h3>
+        <p>When accuracy drops at a site I'm working from log bundles and per-field comparisons, not a live session. Every failure gets encoded as a regression check, so a class of failure gets fixed once instead of once per customer.</p>
+      </div>
+      <div class="card">
+        <h3>Evaluation numbers are a claim, not a result</h3>
+        <p>The interesting gap is always between our benchmark and the customer's floor. Every site has its own label stock, print quality, camera mounting, lighting, and layouts nobody mentioned during scoping.</p>
+      </div>
+    </div>
+
+    <div class="section-heading reveal" style="margin-top: 3.5rem;">
+      <h2>What I work with</h2>
     </div>
     <div class="skills-grid reveal">
       <div class="skill-group">
@@ -36,25 +59,26 @@ description: "About Humza Ahmad — Machine Learning Engineer at PackageX."
         <ul>
           <li>Python</li>
           <li>C / C++</li>
+          <li>Swift</li>
           <li>SQL</li>
         </ul>
       </div>
       <div class="skill-group">
-        <h4>ML / DL</h4>
+        <h4>ML &amp; deep learning</h4>
         <ul>
           <li>PyTorch</li>
-          <li>HuggingFace</li>
-          <li>scikit-learn</li>
-          <li>FastAI</li>
-          <li>NLTK</li>
+          <li>Hugging Face</li>
+          <li>TorchAO</li>
+          <li>TensorFlow</li>
+          <li>scikit-learn / XGBoost</li>
         </ul>
       </div>
       <div class="skill-group">
-        <h4>Computer Vision</h4>
+        <h4>Document AI &amp; vision</h4>
         <ul>
-          <li>OCR &amp; document AI</li>
-          <li>LayoutLMv3</li>
-          <li>Mask-RCNN / YOLACT</li>
+          <li>OCR (YOLO + CRNN-CTC)</li>
+          <li>LayoutLMv2 / v3</li>
+          <li>Mask R-CNN, YOLACT</li>
           <li>U-Net</li>
           <li>OpenCV</li>
         </ul>
@@ -62,44 +86,54 @@ description: "About Humza Ahmad — Machine Learning Engineer at PackageX."
       <div class="skill-group">
         <h4>LLMs &amp; VLMs</h4>
         <ul>
-          <li>Qwen, Llama, BERT, Roberta</li>
-          <li>SFT &rarr; DPO &rarr; QAT</li>
-          <li>RAG &amp; vector search</li>
-          <li>LlamaIndex, Haystack</li>
+          <li>SFT, DPO, QAT</li>
+          <li>Distillation</li>
+          <li>Synthetic data generation</li>
+          <li>FlanT5, Llama, Qwen-VL</li>
         </ul>
       </div>
       <div class="skill-group">
-        <h4>Edge &amp; MLOps</h4>
+        <h4>Retrieval</h4>
         <ul>
-          <li>MLX Swift (iOS)</li>
-          <li>TorchAO quantization</li>
+          <li>RAG pipelines</li>
+          <li>Pinecone, pgvector</li>
+          <li>Haystack, LlamaIndex</li>
+          <li>Embedding &amp; ranked retrieval</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Edge &amp; on-device</h4>
+        <ul>
+          <li>MLX / CoreML (iOS)</li>
+          <li>MNN (Android)</li>
+          <li>Jetson</li>
+          <li>Quantization &amp; compression</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Serving &amp; infrastructure</h4>
+        <ul>
+          <li>FastAPI, AsyncIO</li>
           <li>Docker</li>
-          <li>AWS / GCP</li>
-          <li>CUDA</li>
+          <li>AWS</li>
+          <li>Redis, MongoDB, MySQL</li>
         </ul>
       </div>
       <div class="skill-group">
-        <h4>Data</h4>
+        <h4>Evaluation &amp; monitoring</h4>
         <ul>
-          <li>Pandas</li>
-          <li>Pinecone</li>
-          <li>Elasticsearch</li>
-          <li>Redis</li>
-          <li>MongoDB / MySQL</li>
+          <li>Golden sets, regression gates</li>
+          <li>Prometheus, Loki, Grafana</li>
+          <li>Drift &amp; distribution shift</li>
         </ul>
       </div>
     </div>
 
-    <div class="section-heading reveal">
-      <div><span class="label">/ elsewhere</span><h2>Find me</h2></div>
+    <div class="cta-box reveal" style="margin-top: 3.5rem;">
+      <h2>Want the long version?</h2>
+      <p>Six years of roles, projects and the things that broke along the way.</p>
+      <a href="{{ '/experience/' | relative_url }}" class="btn btn-arrow">Read the experience</a>
     </div>
-    <ul class="contact-list reveal">
-      <li><strong>Email</strong><a href="mailto:humzaahmad9066@gmail.com">humzaahmad9066@gmail.com</a></li>
-      <li><strong>Phone</strong><a href="tel:+923145090691">+92 314 509 0691</a></li>
-      <li><strong>GitHub</strong><a href="https://github.com/humzaahmad906">github.com/humzaahmad906</a></li>
-      <li><strong>LinkedIn</strong><a href="https://linkedin.com/in/humza-ahmad-7a2830130/">linkedin.com/in/humza-ahmad-7a2830130</a></li>
-      <li><strong>Location</strong>Islamabad, Pakistan</li>
-    </ul>
 
   </div>
 </section>

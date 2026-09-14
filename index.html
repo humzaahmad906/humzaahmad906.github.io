@@ -1,39 +1,43 @@
 ---
 layout: default
 title: ""
-description: "Humza Ahmad — Machine Learning Engineer. I build production ML systems end-to-end across cloud, on-prem, and edge."
+description: "Humza Ahmad — Senior Machine Learning Engineer and forward deployed engineer at PackageX. On-premise document AI: OCR, layout-aware extraction, and compact VLMs quantized to run on a handheld."
 ---
 
 <section class="hero">
+  <div class="reveal">
+    <span class="status-line"><span class="status-dot"></span> Forward deployed engineer &middot; PackageX</span>
+    <h1>I build ML systems that ship into places I can't reach.</h1>
+    <p>I'm Humza. At PackageX I built and own the OnPrem Vision SDK, our on-premise document understanding platform &mdash; line scan capture, per-platform OCR, layout-aware extraction, and compact vision-language models quantized to run on the handheld in a receiving bay. Customer sites are air-gapped, so there's no remote access and no hotfix. Whatever leaves has to be right, and has to explain itself when it isn't.</p>
+    <div class="hero-actions">
+      <a href="{{ '/projects/' | relative_url }}" class="btn btn-arrow">See the work</a>
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-ghost">About me</a>
+    </div>
+  </div>
   <div class="hero-photo reveal">
     <img src="{{ '/images/humza.jpeg' | relative_url }}" alt="Humza Ahmad">
-  </div>
-  <div class="reveal">
-    <h1><em>Hey there</em></h1>
-    <p>I'm Humza. I build production ML systems end-to-end &mdash; across cloud, on-prem, and edge. Training, quantization, deployment, SDK packaging, and the internal tooling that makes the next project faster.</p>
-    <div class="hero-actions">
-      <a href="/projects/" class="btn btn-arrow">See my work</a>
-      <a href="/about/" class="btn btn-ghost">About me</a>
-    </div>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="container-wide">
-    <div class="newsletter reveal">
-      <h2>Get notes on building ML systems.</h2>
-      <p>Sign up for occasional updates on projects, deployment lessons, and the things I'm learning along the way.</p>
-      <form action="#" method="POST">
-        <input type="email" name="email" placeholder="you@example.com" required>
-        <button type="submit" class="btn">Subscribe</button>
-      </form>
-      <span class="micro">Occasional emails. No spam, unsubscribe anytime.</span>
-    </div>
-    <div class="reveal" style="text-align: center; margin-top: 2.5rem;">
-      <svg class="squiggle" viewBox="0 0 220 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M3 14 C 18 2, 35 26, 50 14 S 80 2, 95 14 S 125 26, 140 14 S 170 2, 185 14 S 215 26, 217 14"
-              stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
-      </svg>
+    <div class="stat-row reveal">
+      <div class="stat">
+        <span class="num">94%</span>
+        <span class="what">F1 on entity extraction, against 65% for the frontier general-purpose model we benchmarked at the time.</span>
+      </div>
+      <div class="stat">
+        <span class="num">63 &rarr; 89%</span>
+        <span class="what">A stalled deployment taken from 63% to roughly 89% extraction accuracy &mdash; with no new model.</span>
+      </div>
+      <div class="stat">
+        <span class="num">4-bit</span>
+        <span class="what">Compact VLMs through SFT, DPO and quantization-aware training, shipped on device and on premise.</span>
+      </div>
+      <div class="stat">
+        <span class="num">6 yrs</span>
+        <span class="what">Across LLMs, NLP, computer vision, retrieval and edge deployment. Roughly one architecture generation a year.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -41,43 +45,41 @@ description: "Humza Ahmad — Machine Learning Engineer. I build production ML s
 <section class="section-spacing">
   <div class="container-wide">
     <div class="section-heading reveal">
-      <h2>Selected projects</h2>
-      <a href="/projects/" class="more">All projects &rarr;</a>
+      <h2>Selected work</h2>
+      <a href="{{ '/projects/' | relative_url }}" class="more">All projects &rarr;</a>
     </div>
-    <div class="posts-grid reveal">
-      <a href="/projects/" class="post-card">
-        <div class="thumb"></div>
-        <div class="meta">PackageX &middot; Computer Vision &middot; OCR</div>
-        <h3>On-prem document pipeline for conveyor logistics</h3>
-        <p>Real-time entity extraction from logistic documents on a moving conveyor. LayoutLMv3 + custom OCR engine. 94% F1, vs 65% for GPT-4o.</p>
+    <div class="card-grid reveal">
+      <a href="{{ '/projects/' | relative_url }}" class="card">
+        <div class="tags">PackageX &middot; Document AI</div>
+        <h3>OnPrem Vision SDK</h3>
+        <p>The full on-premise stack: line scan capture off a moving conveyor, a two-stage OCR engine, LayoutLM classification and entity extraction, evaluation gates and golden sets. Packaged so other teams can drop it into a product surface without re-deriving the plumbing.</p>
+        <span class="card-metric">94% F1</span>
       </a>
-      <a href="/projects/" class="post-card">
-        <div class="thumb"></div>
-        <div class="meta">PackageX &middot; LLMs &middot; Quantization</div>
-        <h3>Compact VLM track for edge deployment</h3>
-        <p>Qwen3.5-VL 0.8B/2B fine-tuned on synthetic logistics corpus. SFT &rarr; DPO &rarr; QAT pipeline, shipped 4-bit on iOS via MLX Swift.</p>
+      <a href="{{ '/projects/' | relative_url }}" class="card">
+        <div class="tags">PackageX &middot; VLMs &middot; Quantization</div>
+        <h3>Compact VLMs for the long tail</h3>
+        <p>The document formats too unlike anything in training for the trained pipeline to hold up. Fine-tuned on a synthetic logistics corpus, taken through SFT, DPO and quantization-aware training, and shipped 4-bit on device via MLX and on Linux/CUDA.</p>
+        <span class="card-metric">4-bit on device</span>
       </a>
-      <a href="/projects/" class="post-card">
-        <div class="thumb"></div>
-        <div class="meta">RevolveAI &middot; NLP &middot; RAG</div>
-        <h3>Hellofact &mdash; doc search &amp; QA over the web</h3>
-        <p>Crawl, OCR, embed, and answer over PDFs scraped from the web. FastAPI, Selenium, Pinecone, MongoDB, OpenAI.</p>
+      <a href="{{ '/projects/' | relative_url }}" class="card">
+        <div class="tags">RevolveAI &middot; Retrieval &middot; Edge</div>
+        <h3>Hellofact &amp; the smart conference room</h3>
+        <p>Grounded question answering over a crawled PDF corpus, and multi-camera person re-identification running end to end on a 4&nbsp;GB Jetson Nano. Two ends of the same lesson: the compute budget picks the architecture.</p>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section-spacing" style="background: var(--bg-elev); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+<section class="section-spacing band">
   <div class="container-wide">
     <div class="section-heading reveal">
-      <h2>Latest writing</h2>
-      <a href="/blogs/" class="more">All posts &rarr;</a>
+      <h2>Writing</h2>
+      <a href="{{ '/blogs/' | relative_url }}" class="more">All posts &rarr;</a>
     </div>
     <div class="posts-grid reveal">
       {% for post in site.posts limit: 3 %}
       <a href="{{ post.url | relative_url }}" class="post-card">
-        <div class="thumb"></div>
-        <div class="meta">{{ post.date | date: "%B %-d, %Y" }}</div>
+        <div class="meta">{{ post.date | date: "%b %-d, %Y" }}</div>
         <h3>{{ post.title }}</h3>
         {% if post.description %}<p>{{ post.description }}</p>{% endif %}
       </a>
@@ -89,22 +91,22 @@ description: "Humza Ahmad — Machine Learning Engineer. I build production ML s
 <section class="section-spacing">
   <div class="container-wide">
     <div class="section-heading reveal">
-      <h2>Explore</h2>
+      <h2>Elsewhere on the site</h2>
     </div>
     <div class="feature-row reveal">
-      <a href="/about/" class="feature-item">
+      <a href="{{ '/about/' | relative_url }}" class="feature-item">
         <h3>About</h3>
-        <p>How I work, what I care about, and how I got here.</p>
+        <p>How I work, and how I got here.</p>
       </a>
-      <a href="/experience/" class="feature-item">
+      <a href="{{ '/experience/' | relative_url }}" class="feature-item">
         <h3>Experience</h3>
-        <p>Five years of building production ML across logistics, search, vision, and NLP.</p>
+        <p>Six years of production ML, role by role.</p>
       </a>
-      <a href="/projects/" class="feature-item">
-        <h3>Projects</h3>
-        <p>End-to-end systems across cloud, on-prem, and edge.</p>
+      <a href="{{ '/open-source/' | relative_url }}" class="feature-item">
+        <h3>Open source</h3>
+        <p>Public repos and side projects.</p>
       </a>
-      <a href="/now/" class="feature-item">
+      <a href="{{ '/now/' | relative_url }}" class="feature-item">
         <h3>Now</h3>
         <p>What I'm focused on this month.</p>
       </a>
@@ -112,12 +114,12 @@ description: "Humza Ahmad — Machine Learning Engineer. I build production ML s
   </div>
 </section>
 
-<section class="section-spacing">
+<section class="section-spacing" style="padding-top: 0;">
   <div class="container-wide">
     <div class="cta-box reveal">
-      <h2 style="margin: 0 0 0.5rem;">Let's work together.</h2>
-      <p>Open to collaboration, consulting, and conversations about hard ML problems.</p>
-      <a href="mailto:humzaahmad9066@gmail.com" class="btn btn-arrow">Start a conversation</a>
+      <h2>Let's talk.</h2>
+      <p>Open to conversations about document AI, on-premise deployment, and getting small models to hold up in places nobody can log into.</p>
+      <a href="mailto:{{ site.email }}" class="btn btn-arrow">Start a conversation</a>
     </div>
   </div>
 </section>

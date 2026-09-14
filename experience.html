@@ -2,94 +2,185 @@
 layout: default
 title: Experience
 permalink: /experience/
-description: "Humza Ahmad — work history, education, and what I've shipped."
+description: "Humza Ahmad — six years of production machine learning: document AI, LLMs, NLP, computer vision and edge deployment."
 ---
 
 <header class="page-head reveal">
-  <div class="container">
+  <div class="container-wide">
     <div class="eyebrow">Experience</div>
     <h1>The path so far.</h1>
-    <p class="lede">Five years of shipping production ML across logistics, search, vision, and NLP.</p>
+    <p class="lede">Six years of production machine learning &mdash; document AI, LLMs, retrieval, vision, and the edge deployment around them.</p>
   </div>
 </header>
 
-<section class="section-spacing" style="padding-top: 1rem;">
-  <div class="container">
+<section class="section-spacing" style="padding-top: 2.5rem;">
+  <div class="container-wide">
 
-    <div class="section-heading reveal"><div><span class="label">/ work</span><h2>Work</h2></div></div>
-    <ul class="timeline reveal">
+    <div class="section-heading reveal"><h2>Work</h2></div>
 
-      <li>
-        <h4>Senior Machine Learning Engineer &middot; PackageX</h4>
-        <div class="role-meta">July 2024 &mdash; Present &middot; Islamabad</div>
-        <p style="margin-top: 0.3rem;">Leading the development of an on-premise real-time document processing pipeline for conveyor-belt logistics.</p>
-        <ul>
-          <li>Built real-time document tracking from line-scan camera feeds on a moving conveyor, with optimal-frame selection per document and a custom-trained OCR engine.</li>
-          <li>Implemented post-OCR document classification with a LayoutLMv3 model, plus per-document-type entity extraction via token classification and key-value pair models.</li>
-          <li>Achieved <strong>94% F1</strong> on the in-house dataset &mdash; vs 65% for OpenAI GPT-4o off the shelf, 86% after fine-tuning.</li>
-          <li>Extended the pipeline with a compact VLM track (Qwen3.5-VL 0.8B/2B), fine-tuned on a synthetic logistics-document corpus generated in-house from 80+ carrier-label templates with print-simulation augmentation.</li>
-          <li>Applied SFT &rarr; DPO &rarr; QAT (PyTorch + TorchAO) with a per-layer sensitivity map to ship 4-bit quantized models on-device via MLX Swift (iOS) and Linux/CUDA, matching server-VLM accuracy at a fraction of the footprint.</li>
-          <li>Packaged the full pipeline as a cross-platform on-prem SDK (Python pip wheel, Linux/CUDA).</li>
-        </ul>
+    <ul class="timeline">
+
+      <li class="reveal">
+        <div class="when">
+          <span>Jun 2026 &mdash; Present</span>
+          <span class="where">Islamabad</span>
+        </div>
+        <div>
+          <h4>Forward Deployed Engineer</h4>
+          <div class="org"><strong>PackageX</strong> &middot; Full-time</div>
+          <p>I'm the forward deployed engineer on PackageX's document AI platform, which means I'm the one on the account when the system meets the building: World Wide Technology, Island Bargains, and a handful of others. I design the receiving workflows &mdash; what gets scanned, in what order, which runtime handles it, what happens when a field comes back empty. The scanning services running at these sites are mostly mine end to end.</p>
+          <p>The interesting part is the gap between our evaluation numbers and theirs. Every site has its own label stock, print quality, camera mounting, lighting, and a set of document layouts nobody mentioned during scoping. There's no remote access, so when accuracy drops I'm working from log bundles and per-field comparisons rather than a live session. Failures go back into the golden sets, which means a class of failure gets fixed once instead of once per customer.</p>
+        </div>
       </li>
 
-      <li>
-        <h4>Machine Learning Engineer &middot; Cipher Savvy</h4>
-        <div class="role-meta">January 2023 &mdash; June 2024 &middot; Rawalpindi</div>
-        <p style="margin-top: 0.3rem;">Led end-to-end architecture for NLP &amp; LLM solutions. Built data cleaning, validation and versioning cycles for deep learning applications.</p>
-        <ul>
-          <li>Tweet Generator &amp; Doc Search application for News Articles &mdash; gathered training data from news APIs, transformed via GPT-3, built training and inference pipelines on Llama 2 and FlanT5 (LlamaIndex, HuggingFace, PyTorch). Evaluated with ROUGE.</li>
-        </ul>
+      <li class="reveal">
+        <div class="when">
+          <span>Jul 2024 &mdash; Present</span>
+          <span class="where">Islamabad</span>
+        </div>
+        <div>
+          <h4>Senior Machine Learning Engineer</h4>
+          <div class="org"><strong>PackageX</strong> &middot; Full-time</div>
+          <p>I built and own the OnPrem Vision SDK, PackageX's on-premise document understanding platform. The stack covers:</p>
+          <ul>
+            <li><strong>Capture.</strong> Line scan cameras read labels off a moving conveyor without motion blur, which is what makes the high-speed receiving workflows viable at all.</li>
+            <li><strong>OCR, per platform.</strong> A two-stage engine I built for Linux/CUDA using YOLO detection with CRNN-CTC recognition, and the native OCR on Apple Silicon where it's already good enough.</li>
+            <li><strong>Document understanding on the text layer.</strong> LayoutLMv2/v3 for classification and entity extraction plus YOLO for region detection, at 94% F1 against 65% for the frontier general-purpose model we benchmarked at the time.</li>
+            <li><strong>Compact VLMs for the long tail.</strong> The formats too unlike anything in training for the trained pipeline to hold up, taken through SFT, DPO and quantization-aware training, shipped 4-bit on device and on premise.</li>
+            <li><strong>Keeping it working at a customer site.</strong> Evaluation gates, golden sets with per-field regression checks, and Prometheus/Loki/Grafana monitoring you can debug from with no network access. Sites are air-gapped, so it has to be right before it leaves.</li>
+          </ul>
+          <p>I also took over the OnDevice Vision SDK via knowledge transfer and got it to customer sign-off. The deployment I care about most sat stalled at 63% extraction accuracy: I took it to roughly 89% with association rules across co-occurring fields, spatial anchoring to page geometry, and a rewritten quantity workflow. No new model.</p>
+        </div>
       </li>
 
-      <li>
-        <h4>Machine Learning Engineer &middot; RevolveAI</h4>
-        <div class="role-meta">December 2021 &mdash; December 2022 &middot; Islamabad</div>
-        <p style="margin-top: 0.3rem;">Worked on Information Retrieval with LLMs. Optimized models via quantization and compression. Designed onboarding courses for junior data scientists. Deployed NLP and CV models on cloud, phone, and edge. Monitored for data drift.</p>
-        <ul>
-          <li><strong>Hellofact</strong> &mdash; web crawling + QA over PDFs. Download from web, OCR, categorize, embed into MongoDB + Pinecone, generate answers from most-similar context sub-documents. Python, AsyncIO, FastAPI, HuggingFace, Selenium, Zen-scrape, OpenAI.</li>
-          <li><strong>Multi-camera person identification</strong> &mdash; track a person across cameras using face and body embeddings. Registers new identities in Redis + MySQL, checks for existing match by cosine similarity. Python, OpenCV, TensorFlow.</li>
-        </ul>
+      <li class="reveal">
+        <div class="when">
+          <span>Jan 2023 &mdash; Jun 2024</span>
+          <span class="where">Rawalpindi</span>
+        </div>
+        <div>
+          <h4>Machine Learning Engineer</h4>
+          <div class="org"><strong>Cipher Savvy</strong></div>
+          <p>I owned the architecture for the company's NLP and LLM work. The main product was a tweet generation service, shipped to multiple news companies.</p>
+          <ul>
+            <li>Given a news article, the system generated the full social post &mdash; summary, poll options, hashtags, sentiment. Multiple structured outputs, not one summary.</li>
+            <li>Inference had to run on CPU, which ruled out one large model and shaped everything else. The architecture was a cascade of small task-specific FlanT5 models instead. I benchmarked GPT-2 and Llama 2 against it; FlanT5 won on the compute budget.</li>
+            <li>Training data came from two sources: GPT-3.5 outputs distilled into supervised data, plus real labelled data from our annotation team. The human data is what kept it from inheriting the teacher model's habits.</li>
+            <li>Built the companion retrieval service over the same corpus with Haystack and LlamaIndex &mdash; chunking, embedding generation, indexing, ranked retrieval.</li>
+            <li>Wrote the data cleaning, validation and versioning standards the team's deep learning projects ran on afterwards.</li>
+          </ul>
+        </div>
       </li>
 
-      <li>
-        <h4>Jr Machine Learning Engineer &middot; RevolveAI</h4>
-        <div class="role-meta">November 2020 &mdash; December 2021 &middot; Islamabad</div>
-        <p style="margin-top: 0.3rem;">Implemented model training and hyperparameter tuning techniques across CV and NLP problems.</p>
-        <ul>
-          <li><strong>FAQ Categorization</strong> &mdash; BERT and Roberta for semantic similarity classification. Custom training/inference pipeline deployed on AWS with email alerts.</li>
-          <li><strong>Health app</strong> &mdash; XGBoost classifiers for exercise duration and calorie intake; Nearest-Neighbor meal planning against a fit-a-bit dataset.</li>
-          <li><strong>Tumor Segmentation</strong> &mdash; vanilla U-Net vs U-Net + Inception V3 modules; compared Accuracy, MIOU, F1, Recall, Precision, Dice. TensorFlow + CUDA.</li>
-        </ul>
+      <li class="reveal">
+        <div class="when">
+          <span>Dec 2021 &mdash; Dec 2022</span>
+          <span class="where">Islamabad</span>
+        </div>
+        <div>
+          <h4>Machine Learning Engineer</h4>
+          <div class="org"><strong>RevolveAI</strong> &middot; Full-time</div>
+          <p>Two production systems, plus the edge deployment work around them.</p>
+          <ul>
+            <li><strong>Hellofact</strong>, a fact-checking service over a document corpus. Ask a question, get an answer grounded in the source PDFs rather than generated from nothing. Async crawlers ingesting PDFs at scale, OCR to text, chunking and embedding into Pinecone with metadata in MongoDB, answers generated from the highest-similarity contexts and served over async FastAPI. In hindsight, the same problem I work on now from the other direction.</li>
+            <li><strong>Smart conference room</strong>, built end to end on a Jetson Nano. Cameras covering the room, tracking who was present and where, running entirely at the edge with no cloud round-trip. Person re-identification across cameras with Redis for hot embedding lookup, MySQL for durability, cosine-similarity dedup so the same person wasn't counted twice, and cache warm-up on restart so a power cycle didn't cost the room its state. Fitting re-id into a 4&nbsp;GB board is where I learned that the compute budget picks the architecture, not the other way round.</li>
+            <li>Deployed NLP and vision models to cloud, mobile and edge &mdash; quantization and compression to hit latency budgets on constrained hardware, drift and distribution-shift monitoring on live models.</li>
+            <li>Built the internal curriculum used to onboard junior data scientists joining the team.</li>
+          </ul>
+        </div>
       </li>
 
-      <li>
-        <h4>Jr Machine Learning Engineer &middot; Uforia InfoTech</h4>
-        <div class="role-meta">November 2019 &mdash; October 2020 &middot; Islamabad</div>
-        <p style="margin-top: 0.3rem;">Designed an end-to-end interactive image segmentation pipeline.</p>
-        <ul>
-          <li><strong>Interactive Background Remover</strong> &mdash; fine-tuned Mask-RCNN and YOLACT for automatic segmentation; f-BRS plus superpixel + GrabCut for interactive correction; deep alpha matting for smooth edges. PyTorch, TensorFlow, OpenCV.</li>
-        </ul>
+      <li class="reveal">
+        <div class="when">
+          <span>Nov 2020 &mdash; Dec 2021</span>
+          <span class="where">Islamabad</span>
+        </div>
+        <div>
+          <h4>Junior Machine Learning Engineer</h4>
+          <div class="org"><strong>RevolveAI</strong></div>
+          <ul>
+            <li><strong>Admissions chatbot for a US university.</strong> Prospective applicants ask about admission in their own words, and if the question maps to something in the university's FAQ, they get that answer back. Fine-tuned BERT and RoBERTa for the matching, with a similarity threshold so out-of-scope questions fell through to a human instead of getting forced onto the nearest FAQ entry. Deployed the API on AWS with a custom serving pipeline and email alerting on failure. My first time owning something in production rather than handing off a model.</li>
+            <li><strong>Nutrition and meal planning app.</strong> It calculated a user's current intake, predicted the calorie and macro targets they should be hitting against their stated goal, then built daily meal plans matching those targets. I trained the XGBoost regression and classification models behind the targets, with a nearest-neighbour retrieval step matching each prediction to real meals.</li>
+          </ul>
+        </div>
       </li>
 
-      <li>
-        <h4>Assistant Researcher &middot; RiseLab, NUST</h4>
-        <div class="role-meta">January 2018 &mdash; December 2021 &middot; Islamabad &middot; part-time</div>
-        <p style="margin-top: 0.3rem;">Designed ML solutions on near-infrared light data to cluster brain activities.</p>
-        <ul>
-          <li><strong>FNIR Activity Segmentation</strong> &mdash; classified task difficulty from 12 near-infrared sensors measuring hemoglobin levels. Cleaning, feature engineering, dimensionality reduction, model comparison. Scikit-learn, Pandas, Keras.</li>
-        </ul>
+      <li class="reveal">
+        <div class="when">
+          <span>Dec 2019 &mdash; Oct 2020</span>
+          <span class="where">Islamabad</span>
+        </div>
+        <div>
+          <h4>Machine Learning Developer</h4>
+          <div class="org"><strong>Uforia Logic</strong> &middot; Full-time</div>
+          <ul>
+            <li><strong>Background removal for e-commerce product photos.</strong> Upload an image, get the subject cut out, fix whatever the model got wrong with a few clicks. Fine-tuned Mask R-CNN and YOLACT for the automatic pass, then added f-BRS and superpixel GrabCut so a user could correct the mask interactively instead of starting over. Owned the COCO-format data collection behind both. First job, first time getting a model out of a notebook and into something people used.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="reveal">
+        <div class="when">
+          <span>Jan 2018 &mdash; Dec 2021</span>
+          <span class="where">NUST, Islamabad &middot; part-time</span>
+        </div>
+        <div>
+          <h4>Assistant Researcher</h4>
+          <div class="org"><strong>RiseLab, NUST</strong></div>
+          <ul>
+            <li><strong>fNIR activity segmentation.</strong> Classified task difficulty from twelve near-infrared sensors measuring haemoglobin levels &mdash; cleaning, feature engineering, dimensionality reduction, and model comparison. scikit-learn, pandas, Keras.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="reveal">
+        <div class="when">
+          <span>May 2017 &mdash; Nov 2019</span>
+          <span class="where">Remote</span>
+        </div>
+        <div>
+          <h4>Freelance Machine Learning Engineer</h4>
+          <div class="org"><strong>Upwork</strong> &middot; Freelance</div>
+          <ul>
+            <li>Contract computer vision and NLP work for international clients while finishing my degree.</li>
+            <li>Scoping, delivery and support handled directly with the client.</li>
+          </ul>
+        </div>
       </li>
 
     </ul>
 
-    <div class="section-heading reveal"><div><span class="label">/ education</span><h2>Education</h2></div></div>
-    <ul class="timeline reveal">
-      <li>
-        <h4>BS in Electrical Engineering &middot; National University of Sciences &amp; Technology (NUST)</h4>
-        <div class="role-meta">September 2015 &mdash; July 2019</div>
+    <div class="section-heading reveal" style="margin-top: 3.5rem;"><h2>Education</h2></div>
+    <ul class="timeline">
+      <li class="reveal">
+        <div class="when">
+          <span>2015 &mdash; 2019</span>
+          <span class="where">Islamabad</span>
+        </div>
+        <div>
+          <h4>BE, Electrical and Electronics Engineering</h4>
+          <div class="org"><strong>National University of Sciences &amp; Technology (NUST)</strong></div>
+        </div>
       </li>
     </ul>
+
+    <div class="section-heading reveal" style="margin-top: 3.5rem;"><h2>Certifications</h2></div>
+    <ul class="entry-list reveal">
+      <li>
+        <h3>Introduction to Computer Vision</h3>
+        <div class="meta">Udacity &middot; September 2018</div>
+      </li>
+      <li>
+        <h3>Algorithms, Part I</h3>
+        <div class="meta">Coursera &middot; June 2016</div>
+      </li>
+    </ul>
+
+    <div class="cta-box reveal" style="margin-top: 3.5rem;">
+      <h2>Hiring, or just curious?</h2>
+      <p>Happy to walk through any of this in more detail.</p>
+      <a href="mailto:{{ site.email }}" class="btn btn-arrow">Get in touch</a>
+    </div>
 
   </div>
 </section>

@@ -2,103 +2,128 @@
 layout: default
 title: Projects
 permalink: /projects/
-description: "Selected projects across logistics, NLP, computer vision, and ML infrastructure."
+description: "Selected projects — on-premise document AI, compact VLMs, retrieval systems, and edge computer vision."
 ---
 
 <header class="page-head reveal">
   <div class="container-wide">
     <div class="eyebrow">Projects</div>
     <h1>Things I've shipped.</h1>
-    <p class="lede">Selected work across logistics document AI, NLP / LLM systems, computer vision, and ML infrastructure.</p>
+    <p class="lede">Document AI, compact vision-language models, retrieval systems, and computer vision that had to run on hardware someone could carry.</p>
   </div>
 </header>
 
-<section class="section-spacing" style="padding-top: 1.5rem;">
+<section class="section-spacing" style="padding-top: 2.5rem;">
   <div class="container-wide">
 
-    <div class="section-heading reveal">
-      <div><span class="label">/ featured</span><h2>Featured</h2></div>
-    </div>
+    <div class="section-heading reveal"><h2>Current</h2></div>
     <div class="card-grid reveal">
 
       <div class="card">
-        <div class="tags">PackageX &middot; CV &middot; OCR</div>
-        <h3>On-prem document pipeline for conveyor logistics</h3>
-        <p>Real-time entity extraction from logistic documents on a moving conveyor. Line-scan camera tracking with optimal-frame selection per document, a custom-trained OCR engine, LayoutLMv3 classification, and per-document-type entity models. <strong>94% F1</strong> in-house vs 65% for GPT-4o.</p>
+        <div class="tags">PackageX &middot; Document AI &middot; OCR</div>
+        <h3>OnPrem Vision SDK</h3>
+        <p>The on-premise document understanding platform I built and own. Line scan capture reads labels off a moving conveyor without motion blur; a two-stage OCR engine (YOLO detection, CRNN-CTC recognition) handles Linux/CUDA while Apple Silicon uses native OCR; LayoutLMv2/v3 does classification and entity extraction on the text layer, with YOLO for region detection. Packaged as a deployable SDK &mdash; a Python wheel for Linux/CUDA and a Swift package for iOS.</p>
+        <span class="card-metric">94% F1 vs 65% frontier baseline</span>
       </div>
 
       <div class="card">
         <div class="tags">PackageX &middot; VLMs &middot; Quantization</div>
-        <h3>Compact VLM track for edge deployment</h3>
-        <p>Qwen3.5-VL 0.8B/2B fine-tuned on a synthetic logistics corpus generated from 80+ carrier-label templates with print-simulation augmentation. <strong>SFT &rarr; DPO &rarr; QAT</strong> (PyTorch + TorchAO) with per-layer sensitivity maps. Ships 4-bit on-device via MLX Swift (iOS) and Linux/CUDA, matching server accuracy.</p>
+        <h3>Compact VLM track for the long tail</h3>
+        <p>Some document formats are too unlike anything in training for the trained pipeline to hold up. Those go to compact vision-language models fine-tuned on a synthetic logistics corpus generated in-house from 80+ carrier-label templates with print-simulation augmentation, then taken through SFT &rarr; DPO &rarr; quantization-aware training with per-layer sensitivity maps. Ships 4-bit on device via MLX Swift and on Linux/CUDA.</p>
+        <span class="card-metric">4-bit, server-matching accuracy</span>
       </div>
 
       <div class="card">
-        <div class="tags">PackageX &middot; SDK &middot; Packaging</div>
-        <h3>Cross-platform on-prem SDK</h3>
-        <p>Packaged the full document-processing pipeline as a deployable on-prem SDK &mdash; Python pip wheel for Linux/CUDA, and a Swift package for iOS/MLX. Lets internal teams drop the model stack into new product surfaces without re-deriving training/inference plumbing.</p>
+        <div class="tags">PackageX &middot; Deployment &middot; Evaluation</div>
+        <h3>Keeping it working at an air-gapped site</h3>
+        <p>No remote access means no hotfix. Evaluation gates and golden sets with per-field regression checks decide what's allowed to leave; Prometheus, Loki and Grafana give a site something you can debug from with no network. When accuracy drops, the work is log bundles and per-field comparisons &mdash; and every failure goes back into the golden sets.</p>
+        <span class="card-metric">63% &rarr; ~89% on a stalled deployment</span>
       </div>
 
       <div class="card">
-        <div class="tags">RevolveAI &middot; NLP &middot; RAG</div>
-        <h3>Hellofact &mdash; web crawling &amp; QA</h3>
-        <p>Downloads PDFs from the web, OCRs them, categorizes by content/metadata, indexes into MongoDB + Pinecone with embeddings, and answers user questions from the most-similar context sub-documents. Python, AsyncIO, FastAPI, HuggingFace, Selenium, Zen-scrape, OpenAI.</p>
+        <div class="tags">Side project &middot; Curriculum</div>
+        <h3>Applied ML Academy</h3>
+        <p>A structured ML and LLM curriculum I build in the open &mdash; nanodegree tracks spanning language modelling, fine-tuning, GenAI engineering, ML systems, MLOps, and Kubernetes for ML, with notebooks and certificate infrastructure behind it.</p>
+        <div class="card-links"><a href="https://github.com/humzaahmad906/applied-ml-academy">GitHub</a></div>
       </div>
 
       <div class="card">
-        <div class="tags">RevolveAI &middot; CV &middot; Multi-camera</div>
-        <h3>Multi-camera person identification</h3>
-        <p>Tracks a person across cameras using face and body embeddings. On first appearance, registers identity in Redis + MySQL; on re-appearance, matches via cosine similarity. Embeddings reload from MySQL into Redis on server restart. OpenCV, TensorFlow.</p>
-      </div>
-
-      <div class="card">
-        <div class="tags">Cipher Savvy &middot; LLMs &middot; Summarization</div>
-        <h3>Tweet generator &amp; doc search for news</h3>
-        <p>Pulls news articles, transforms with GPT-3, fine-tunes Llama 2 and FlanT5 for concise tweet generation. Built around LlamaIndex, HuggingFace, and PyTorch; evaluated with ROUGE.</p>
+        <div class="tags">Python &middot; FastAPI &middot; Postgres + pgvector</div>
+        <h3>LedgerAgent &mdash; grounded document-to-SQL analytics</h3>
+        <p>A document-to-SQL analytics service over roughly a million scanned accounts-payable documents. OCR plus LayoutLMv3 token classification into a Postgres warehouse at 91 field-level F1, with a pgvector page index keyed to bounding boxes so every answer can cite an exact span. Groundedness went from 80% to 90% on a frozen 60-question eval by gating every LLM answer behind deterministic span verification plus an NLI check &mdash; including an adversarial slice where refusing to answer is the correct behaviour.</p>
       </div>
 
     </div>
 
-    <div class="section-heading reveal" style="margin-top: 3rem;">
-      <div><span class="label">/ earlier</span><h2>Earlier work</h2></div>
+    <div class="section-heading reveal" style="margin-top: 3.5rem;"><h2>Production systems</h2></div>
+    <div class="card-grid reveal">
+
+      <div class="card">
+        <div class="tags">Cipher Savvy &middot; LLMs &middot; Distillation</div>
+        <h3>Tweet generation for news publishers</h3>
+        <p>Given a news article, generate the whole social post &mdash; summary, poll options, hashtags, sentiment. Inference had to run on CPU, which ruled out one large model, so the architecture became a cascade of small task-specific FlanT5 models; GPT-2 and Llama 2 lost on the compute budget. Training data was GPT-3.5 output distilled into supervised data, plus real labelled data from the annotation team to keep it from inheriting the teacher's habits.</p>
+      </div>
+
+      <div class="card">
+        <div class="tags">Cipher Savvy &middot; Retrieval</div>
+        <h3>Document search over the news corpus</h3>
+        <p>The companion retrieval service to the generator, built on Haystack and LlamaIndex: chunking, embedding generation, indexing, and ranked retrieval over the same corpus.</p>
+      </div>
+
+      <div class="card">
+        <div class="tags">RevolveAI &middot; RAG &middot; Crawling</div>
+        <h3>Hellofact &mdash; fact checking over a PDF corpus</h3>
+        <p>Ask a question, get an answer grounded in the source PDFs rather than generated from nothing. Async crawlers ingesting PDFs at scale, OCR to text, chunking and embedding into Pinecone with metadata in MongoDB, answers generated from the highest-similarity contexts and served over async FastAPI.</p>
+      </div>
+
+      <div class="card">
+        <div class="tags">RevolveAI &middot; Edge CV &middot; Jetson</div>
+        <h3>Smart conference room</h3>
+        <p>Cameras covering a room, tracking who was present and where, running end to end on a Jetson Nano with no cloud round-trip. Person re-identification across cameras with Redis for hot embedding lookup, MySQL for durability, cosine-similarity dedup, and cache warm-up on restart so a power cycle didn't cost the room its state. Fitting re-id into 4&nbsp;GB is where I learned that the compute budget picks the architecture.</p>
+      </div>
+
     </div>
+
+    <div class="section-heading reveal" style="margin-top: 3.5rem;"><h2>Earlier work</h2></div>
     <div class="card-grid reveal">
 
       <div class="card">
         <div class="tags">RevolveAI &middot; NLP</div>
-        <h3>FAQ categorization with BERT &amp; Roberta</h3>
-        <p>Semantic-similarity classifier for FAQ answers. Custom training and inference pipeline; deployed on AWS with email alerts on drift and prediction failures.</p>
+        <h3>University admissions chatbot</h3>
+        <p>Applicants ask about admission in their own words; matching questions get the university's FAQ answer back. Fine-tuned BERT and RoBERTa with a similarity threshold, so out-of-scope questions fell through to a human instead of being forced onto the nearest entry. Served on AWS with email alerting on failure.</p>
       </div>
 
       <div class="card">
         <div class="tags">RevolveAI &middot; XGBoost</div>
-        <h3>Health app &mdash; meal &amp; exercise planning</h3>
-        <p>Two XGBoost classifiers predict exercise duration and calorie intake from user history; Nearest-Neighbor matches a meal plan from a fit-a-bit dataset against the predicted calorie target.</p>
+        <h3>Nutrition &amp; meal planning</h3>
+        <p>Calculated current intake, predicted the calorie and macro targets for a user's stated goal with XGBoost regression and classification, then built daily meal plans by matching each prediction to real meals with nearest-neighbour retrieval.</p>
       </div>
 
       <div class="card">
-        <div class="tags">RevolveAI &middot; Medical CV</div>
-        <h3>Tumor segmentation with U-Net</h3>
-        <p>Vanilla U-Net vs U-Net + Inception V3 modules for image segmentation. Compared Accuracy, MIOU, F1, Recall, Precision, and Dice Coefficient. TensorFlow + CUDA.</p>
+        <div class="tags">RevolveAI &middot; Medical imaging</div>
+        <h3>Tumour segmentation with U-Net</h3>
+        <p>Vanilla U-Net against U-Net with Inception V3 modules, compared on accuracy, mIoU, F1, recall, precision and Dice. TensorFlow and CUDA.</p>
       </div>
 
       <div class="card">
-        <div class="tags">Uforia &middot; Interactive CV</div>
+        <div class="tags">Uforia Logic &middot; Interactive CV</div>
         <h3>Interactive background remover</h3>
-        <p>End-to-end pipeline: Mask-RCNN + YOLACT for automatic segmentation, f-BRS + superpixel + GrabCut for interactive correction, deep alpha matting for smooth edges. PyTorch, TensorFlow, OpenCV.</p>
+        <p>Upload a product photo, get the subject cut out, fix what the model got wrong with a few clicks. Mask R-CNN and YOLACT for the automatic pass, f-BRS and superpixel GrabCut for interactive correction, alpha matting for clean edges. I owned the COCO-format data collection behind it.</p>
       </div>
 
       <div class="card">
         <div class="tags">RiseLab NUST &middot; Bio-signals</div>
-        <h3>FNIR activity segmentation</h3>
-        <p>Classified task difficulty levels from 12 near-infrared sensors measuring hemoglobin. Cleaning, feature extraction, dimensionality reduction, and model comparison. Scikit-learn, Pandas, Keras.</p>
+        <h3>fNIR activity segmentation</h3>
+        <p>Classified task difficulty from twelve near-infrared sensors measuring haemoglobin levels &mdash; cleaning, feature engineering, dimensionality reduction, and model comparison across classifiers.</p>
       </div>
 
     </div>
 
-    <div class="cta-box reveal">
-      <p>Working on something interesting? I'm open to collaboration and consulting.</p>
-      <a href="mailto:humzaahmad9066@gmail.com" class="btn btn-arrow">Get in touch</a>
+    <div class="cta-box reveal" style="margin-top: 3.5rem;">
+      <h2>Working on something similar?</h2>
+      <p>I'm open to collaboration, consulting, and conversations about hard ML problems.</p>
+      <a href="mailto:{{ site.email }}" class="btn btn-arrow">Get in touch</a>
     </div>
+
   </div>
 </section>

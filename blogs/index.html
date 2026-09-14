@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Blogs
+title: Writing
 permalink: /blogs/
-description: "Notes, ideas, and lessons from building ML systems."
+description: "Notes on building ML systems — synthetic data, quantization, agentic debugging, and what breaks in production."
 ---
 
 <header class="page-head reveal">
   <div class="container">
-    <div class="eyebrow">/ blogs</div>
-    <h1>Notes &amp; ideas.</h1>
-    <p class="lede">Notes, lessons, and longer-form thinking from building machine learning systems.</p>
+    <div class="eyebrow">Writing</div>
+    <h1>Notes from production.</h1>
+    <p class="lede">What I've learned building ML systems that have to work where I can't watch them.</p>
   </div>
 </header>
 
-<section class="section-spacing" style="padding-top: 1rem;">
+<section class="section-spacing" style="padding-top: 2.5rem;">
   <div class="container">
     {% if site.posts.size == 0 %}
       <p class="muted">No posts yet. Check back soon.</p>
@@ -21,12 +21,16 @@ description: "Notes, ideas, and lessons from building ML systems."
       <ul class="entry-list reveal">
         {% for post in site.posts %}
           <li>
+            <div class="meta">{{ post.date | date: "%B %-d, %Y" }}</div>
             <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-            <div class="meta">{{ post.date | date: "%B %-d, %Y" }}{% if post.author %} · {{ post.author }}{% endif %}</div>
             {% if post.description %}<p>{{ post.description }}</p>{% elsif post.excerpt %}<p>{{ post.excerpt | strip_html | truncate: 200 }}</p>{% endif %}
           </li>
         {% endfor %}
       </ul>
     {% endif %}
+
+    <p class="micro" style="margin-top: 2rem;">
+      Some of these also run on <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/recent-activity/articles/">LinkedIn</a>, or you can subscribe by <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.
+    </p>
   </div>
 </section>
