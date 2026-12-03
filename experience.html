@@ -9,7 +9,7 @@ description: "Humza Ahmad — work history, education, and what I've shipped."
   <div class="container">
     <div class="eyebrow">Experience</div>
     <h1>The path so far.</h1>
-    <p class="lede">Five years of shipping production ML across logistics, search, vision, and NLP.</p>
+    <p class="lede">6+ years of shipping production ML across logistics, LLMs, search, vision and NLP.</p>
   </div>
 </header>
 
@@ -20,10 +20,15 @@ description: "Humza Ahmad — work history, education, and what I've shipped."
     <ul class="timeline reveal">
 
       <li>
-        <h4>Senior Machine Learning Engineer &middot; PackageX</h4>
-        <div class="role-meta">July 2024 &mdash; Present &middot; Islamabad</div>
-        <p style="margin-top: 0.3rem;">Leading the development of an on-premise real-time document processing pipeline for conveyor-belt logistics.</p>
+        <h4>Senior Machine Learning Engineer &amp; Forward Deployed Engineer &middot; PackageX</h4>
+        <div class="role-meta">July 2024 &mdash; Present &middot; Islamabad &middot; Forward Deployed Engineer in parallel since June 2026</div>
+        <p style="margin-top: 0.3rem;">Technical owner of the OnPrem Vision SDK, PackageX's on-premise document understanding platform for enterprise logistics clients. I own it from architecture and planning through deployment, monitoring and production support. Since June 2026 I am also forward deployed on it at customer sites.</p>
         <ul>
+          <li><strong>GenAI, RAG and agents.</strong> Built a logistics solutioning assistant on Microsoft Foundry. It takes a customer solution document and returns an implementation plan built on PackageX APIs. RAG with Azure AI Search, Azure OpenAI for generation, Foundry Agent Service for tool calling, and Foundry evaluations and tracing to check groundedness before release.</li>
+          <li><strong>Forward deployment.</strong> On the account at World Wide Technology, Island Bargains and other enterprise sites. I own the scanning services there end to end, and diagnose accuracy drops from log bundles and per-field comparisons, with no remote access. Took a stalled rollout from 63% to about 89% accuracy.</li>
+          <li><strong>Agentic engineering workflows.</strong> Brought agents into the team's delivery process: task-specialised agents for research, implementation, code review, security audit and UI critique, tool calling over MCP into the issue tracker, and model routing across OpenAI, Anthropic and open-weight models.</li>
+          <li><strong>MLOps and reliability.</strong> Monitoring with Prometheus, Loki and Grafana, plus an evaluation framework that blocks a release when any field gets worse on the golden sets.</li>
+          <li><strong>Technical leadership.</strong> Set the engineering standards (spec template, dev environments, review in the commit path), wrote the solution design integrators build against, and worked with product and account teams on scope and go-live criteria.</li>
           <li>Built real-time document tracking from line-scan camera feeds on a moving conveyor, with optimal-frame selection per document and a custom-trained OCR engine.</li>
           <li>Implemented post-OCR document classification with a LayoutLMv3 model, plus per-document-type entity extraction via token classification and key-value pair models.</li>
           <li>Achieved <strong>94% F1</strong> on the in-house dataset &mdash; vs 65% for OpenAI GPT-4o off the shelf, 86% after fine-tuning.</li>
@@ -39,13 +44,14 @@ description: "Humza Ahmad — work history, education, and what I've shipped."
         <p style="margin-top: 0.3rem;">Led end-to-end architecture for NLP &amp; LLM solutions. Built data cleaning, validation and versioning cycles for deep learning applications.</p>
         <ul>
           <li>Tweet Generator &amp; Doc Search application for News Articles &mdash; gathered training data from news APIs, transformed via GPT-3, built training and inference pipelines on Llama 2 and FlanT5 (LlamaIndex, HuggingFace, PyTorch). Evaluated with ROUGE.</li>
+          <li>Built the companion retrieval service over the same corpus with Haystack and LlamaIndex: chunking, embeddings, indexing and ranked retrieval.</li>
         </ul>
       </li>
 
       <li>
         <h4>Machine Learning Engineer &middot; RevolveAI</h4>
         <div class="role-meta">December 2021 &mdash; December 2022 &middot; Islamabad</div>
-        <p style="margin-top: 0.3rem;">Worked on Information Retrieval with LLMs. Optimized models via quantization and compression. Designed onboarding courses for junior data scientists. Deployed NLP and CV models on cloud, phone, and edge. Monitored for data drift.</p>
+        <p style="margin-top: 0.3rem;">Worked on information retrieval with LLMs. Optimized models via quantization and compression. Designed onboarding courses for junior data scientists. Deployed NLP and CV models on cloud, phone, and edge. Monitored for data drift.</p>
         <ul>
           <li><strong>Hellofact</strong> &mdash; web crawling + QA over PDFs. Download from web, OCR, categorize, embed into MongoDB + Pinecone, generate answers from most-similar context sub-documents. Python, AsyncIO, FastAPI, HuggingFace, Selenium, Zen-scrape, OpenAI.</li>
           <li><strong>Multi-camera person identification</strong> &mdash; track a person across cameras using face and body embeddings. Registers new identities in Redis + MySQL, checks for existing match by cosine similarity. Python, OpenCV, TensorFlow.</li>
